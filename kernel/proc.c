@@ -5,6 +5,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "defs.h"
+#include "ptree.h"
 
 struct cpu cpus[NCPU];
 
@@ -692,4 +693,39 @@ procdump(void)
     printf("%d %s %s", p->pid, state, p->name);
     printf("\n");
   }
+}
+
+// Sao chép thông tin các tiến trình != UNUSED sang user buffer dstva.
+// Trả về số phần tử đã ghi, hoặc -1 nếu lỗi.
+int
+ptree_collect(uint64 dstva, int max)
+{
+  struct proc *mp = myproc();
+  struct proc *p;
+  struct ptreeinfo info;
+  int n = 0;
+
+  for(p = proc; p < &proc[NPROC] && n < max; p++){
+    acquire(&wait_lock);          // luôn lấy wait_lock trước p->lock
+    acquire(&p->lock);
+    if(p->state == UNUSED){
+      release(&p->lock);
+      release(&wait_lock);
+      continue;
+    }
+    info.pid     = p->pid;
+    info.ppid    = p->parent ? p->parent->pid : 0;   // init không có cha
+    info.state   = p->state;
+    info.memsize = p->sz;
+    safestrcpy(info.name, p->name, sizeof(info.name));
+    release(&p->lock);
+    release(&wait_lock);
+
+    // copyout sau khi đã nhả khóa
+    if(copyout(mp->pagetable, dstva + n * sizeof(info),
+               (char *)&info, sizeof(info)) < 0)
+      return -1;
+    n++;
+  }
+  return n;
 }
