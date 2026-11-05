@@ -40,12 +40,12 @@ print_node(int idx, int depth)
     printf("    ");
   if (depth > 0)
     printf("|-- ");
-  printf("%s (pid=%d, ppid=%d, state=%s, mem=%dKB)\n",
+  printf("%s (pid=%d, ppid=%d, state=%s, mem=%d)\n",
          list[idx].name,
          list[idx].pid,
          list[idx].ppid,
          state_str(list[idx].state),
-         (int)(list[idx].memsize / 1024));
+         (int)(list[idx].memsize));
 }
 
 // DFS: in nút hiện tại rồi đệ quy vào các con (child.ppid == parent.pid).
