@@ -61,6 +61,7 @@ void            ramdiskrw(struct buf*);
 
 // kalloc.c
 void*           kalloc(void);
+uint64          kfreemem(void);
 void            kfree(void *);
 void            kinit(void);
 
@@ -107,6 +108,7 @@ int             either_copyout(int user_dst, uint64 dst, void *src, uint64 len);
 int             either_copyin(void *dst, int user_src, uint64 src, uint64 len);
 void            procdump(void);
 int             ptree_collect(uint64, int);
+uint64          nproc_count(void);
 
 // swtch.S
 void            swtch(struct context*, struct context*);

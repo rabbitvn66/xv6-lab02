@@ -5,7 +5,23 @@
 #include "memlayout.h"
 #include "spinlock.h"
 #include "proc.h"
+<<<<<<< HEAD
 #include "ptree.h"
+=======
+#include "sysinfo.h"
+
+uint64
+sys_trace(void)
+{
+    int mask;
+
+    argint(0, &mask);
+
+    myproc()->trace_mask = mask;
+
+    return 0;
+}
+>>>>>>> origin/main
 
 uint64
 sys_exit(void)
@@ -104,4 +120,19 @@ sys_ptree(void)
   if(max <= 0)
     return -1;
   return ptree_collect(addr, max);
+}
+
+uint64
+sys_sysinfo(void)
+{
+  uint64 addr;
+  struct sysinfo info;
+  struct proc *p = myproc();
+
+  argaddr(0, &addr);
+  info.freemem = kfreemem();
+  info.nproc   = nproc_count();
+  if(copyout(p->pagetable, addr, (char *)&info, sizeof(info)) < 0)
+    return -1;
+  return 0;
 }

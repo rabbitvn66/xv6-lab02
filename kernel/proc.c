@@ -146,6 +146,7 @@ found:
   memset(&p->context, 0, sizeof(p->context));
   p->context.ra = (uint64)forkret;
   p->context.sp = p->kstack + PGSIZE;
+  p->trace_mask = 0;
 
   return p;
 }
@@ -296,6 +297,7 @@ fork(void)
     return -1;
   }
   np->sz = p->sz;
+  np->trace_mask = p->trace_mask;
 
   // copy saved user registers.
   *(np->trapframe) = *(p->trapframe);
@@ -695,8 +697,6 @@ procdump(void)
   }
 }
 
-// Sao chép thông tin các tiến trình != UNUSED sang user buffer dstva.
-// Trả về số phần tử đã ghi, hoặc -1 nếu lỗi.
 int
 ptree_collect(uint64 dstva, int max)
 {
@@ -706,7 +706,7 @@ ptree_collect(uint64 dstva, int max)
   int n = 0;
 
   for(p = proc; p < &proc[NPROC] && n < max; p++){
-    acquire(&wait_lock);          // luôn lấy wait_lock trước p->lock
+    acquire(&wait_lock);
     acquire(&p->lock);
     if(p->state == UNUSED){
       release(&p->lock);
@@ -721,11 +721,25 @@ ptree_collect(uint64 dstva, int max)
     release(&p->lock);
     release(&wait_lock);
 
-    // copyout sau khi đã nhả khóa
     if(copyout(mp->pagetable, dstva + n * sizeof(info),
                (char *)&info, sizeof(info)) < 0)
       return -1;
     n++;
+  }
+}
+
+// Return the number of processes whose state is not UNUSED.
+uint64
+nproc_count(void)
+{
+  struct proc *p;
+  uint64 n = 0;
+
+  for(p = proc; p < &proc[NPROC]; p++){
+    acquire(&p->lock);
+    if(p->state != UNUSED)
+      n++;
+    release(&p->lock);
   }
   return n;
 }
