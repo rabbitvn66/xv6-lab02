@@ -194,10 +194,9 @@ UPROGS=\
 	$U/_grind\
 	$U/_wc\
 	$U/_zombie\
+	$U/_pstree\
 	$U/_trace\
 	$U/_sysinfotest\
-
-
 
 
 ifeq ($(LAB),syscall)

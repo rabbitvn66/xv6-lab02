@@ -1,5 +1,9 @@
 struct stat;
+<<<<<<< HEAD
+struct ptreeinfo;
+=======
 struct sysinfo;
+>>>>>>> origin/main
 
 // system calls
 int fork(void);
@@ -25,6 +29,7 @@ int sleep(int);
 int uptime(void);
 int trace(int num);
 int sysinfo(struct sysinfo *); 
+int ptree(struct ptreeinfo*, int);
 
 // ulib.c
 int stat(const char*, struct stat*);
