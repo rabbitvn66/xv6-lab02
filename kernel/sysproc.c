@@ -5,9 +5,7 @@
 #include "memlayout.h"
 #include "spinlock.h"
 #include "proc.h"
-<<<<<<< HEAD
 #include "ptree.h"
-=======
 #include "sysinfo.h"
 
 uint64
@@ -21,7 +19,6 @@ sys_trace(void)
 
     return 0;
 }
->>>>>>> origin/main
 
 uint64
 sys_exit(void)

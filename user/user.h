@@ -1,9 +1,6 @@
 struct stat;
-<<<<<<< HEAD
 struct ptreeinfo;
-=======
 struct sysinfo;
->>>>>>> origin/main
 
 // system calls
 int fork(void);

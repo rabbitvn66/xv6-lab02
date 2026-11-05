@@ -726,6 +726,7 @@ ptree_collect(uint64 dstva, int max)
       return -1;
     n++;
   }
+  return n;
 }
 
 // Return the number of processes whose state is not UNUSED.
