@@ -708,6 +708,7 @@ ptree_collect(uint64 dstva, int max)
   for(p = proc; p < &proc[NPROC] && n < max; p++){
     acquire(&wait_lock);
     acquire(&p->lock);
+    memset(&info, 0, sizeof(info)); 
     if(p->state == UNUSED){
       release(&p->lock);
       release(&wait_lock);
