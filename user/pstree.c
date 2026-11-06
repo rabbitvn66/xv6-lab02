@@ -66,6 +66,7 @@ print_tree(int idx, int depth)
 int
 main(int argc, char *argv[])
 {
+  memset(visited, 0, sizeof(visited));
   n = ptree(list, NPROC);
   if (n < 0) {
     fprintf(2, "pstree: ptree system call failed\n");
