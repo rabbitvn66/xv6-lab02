@@ -197,6 +197,7 @@ UPROGS=\
 	$U/_pstree\
 	$U/_trace\
 	$U/_sysinfotest\
+	$U/_ptreetest\
 
 
 ifeq ($(LAB),syscall)
