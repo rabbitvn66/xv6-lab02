@@ -126,6 +126,7 @@ test_max_smaller(void)
 int
 main(int argc, char *argv[])
 {
+  failures = 0;
   test_invalid_buf();
   test_invalid_max();
   test_max_smaller();
